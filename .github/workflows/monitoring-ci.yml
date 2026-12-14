@@ -18,7 +18,7 @@ jobs:
 
       - name: Add Prometheus Helm repo and validate template render
         run: |
-          helm repo add prometheus-community https://github.io
+          helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
           helm repo update
           helm template monitoring prometheus-community/kube-prometheus-stack -f values.yaml > rendered.yaml
           python3 -c "import yaml; list(yaml.safe_load_all(open('rendered.yaml')))"
