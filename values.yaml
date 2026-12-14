@@ -1,0 +1,38 @@
+# Отключаем сбор метрик с системных компонентов control-plane (в Docker Desktop они недоступны)
+kubeControllerManager:
+  enabled: false
+kubeScheduler:
+  enabled: false
+kubeEtcd:
+  enabled: false
+
+# Отключаем Alertmanager, чтобы сэкономить ~150-200 МБ оперативной памяти
+alertmanager:
+  enabled: false
+
+# Настройки Grafana: включаем встроенный Ingress и задаём лимиты памяти
+grafana:
+  ingress:
+    enabled: true
+    ingressClassName: nginx
+    hosts:
+      - grafana.local
+  resources:
+    requests:
+      memory: "128Mi"
+      cpu: "100m"
+    limits:
+      memory: "256Mi"
+      cpu: "300m"
+
+# Настройки Prometheus: сокращаем срок хранения метрик до 2 дней и ограничиваем RAM
+prometheus:
+  prometheusSpec:
+    retention: 2d
+    resources:
+      requests:
+        memory: "256Mi"
+        cpu: "100m"
+      limits:
+        memory: "512Mi"
+        cpu: "500m"
